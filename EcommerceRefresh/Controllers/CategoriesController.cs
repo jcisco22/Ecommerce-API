@@ -34,23 +34,35 @@ namespace EcommerceRefresh.Controllers
         {
             var category = _categoryService.GetByIdAsync(id);
 
-            if (category == null) 
+            if (category == null)
             {
                 return NotFound();
             }
 
             return Ok(category);
         }
-        
-
 
         [HttpPost]
-
         public async Task<ActionResult<CreateCategoryDto>> CreateCategory(Category category)
         {
             var created = await _categoryService.CreateAsync(category);
 
             return Ok(created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Category?>> UpdateCategory(int id, UpdateCategoryDto category)
+        {
+            var update = await _categoryService.UpdateAsync(id, category);
+
+            if (update == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(update);
+
+
         }
     }
 }
