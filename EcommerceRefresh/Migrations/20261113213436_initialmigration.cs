@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace EcommerceRefresh.Migrations
 {
     /// <inheritdoc />
-    public partial class createdb : Migration
+    public partial class initialmigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -47,8 +47,7 @@ namespace EcommerceRefresh.Migrations
                         .Annotation("Sqlite:Autoincrement", true),
                     ProductName = table.Column<string>(type: "TEXT", nullable: false),
                     Price = table.Column<decimal>(type: "TEXT", nullable: false),
-                    CategoryId = table.Column<int>(type: "INTEGER", nullable: false),
-                    IsDeleted = table.Column<bool>(type: "INTEGER", nullable: false)
+                    CategoryId = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -101,15 +100,15 @@ namespace EcommerceRefresh.Migrations
 
             migrationBuilder.InsertData(
                 table: "Products",
-                columns: new[] { "ProductId", "CategoryId", "IsDeleted", "Price", "ProductName" },
+                columns: new[] { "ProductId", "CategoryId", "Price", "ProductName" },
                 values: new object[,]
                 {
-                    { 1, 1, false, 145m, "Ultraboost Light" },
-                    { 2, 1, false, 155m, "Gel-Nimbus 27" },
-                    { 3, 2, false, 85m, "Arizona Sandal" },
-                    { 4, 2, false, 50m, "Cushion Vista" },
-                    { 5, 3, false, 140m, "Copa Pure 3" },
-                    { 6, 3, false, 180m, "Phantom GX 2" }
+                    { 1, 1, 145m, "Ultraboost Light" },
+                    { 2, 1, 155m, "Gel-Nimbus 27" },
+                    { 3, 2, 85m, "Arizona Sandal" },
+                    { 4, 2, 50m, "Cushion Vista" },
+                    { 5, 3, 140m, "Copa Pure 3" },
+                    { 6, 3, 180m, "Phantom GX 2" }
                 });
 
             migrationBuilder.CreateIndex(

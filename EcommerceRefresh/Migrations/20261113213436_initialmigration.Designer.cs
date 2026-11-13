@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EcommerceRefresh.Migrations
 {
     [DbContext(typeof(EcommerceDbContext))]
-    [Migration("20261111223207_createdb")]
-    partial class createdb
+    [Migration("20261113213436_initialmigration")]
+    partial class initialmigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -61,9 +61,6 @@ namespace EcommerceRefresh.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("INTEGER");
-
                     b.Property<decimal>("Price")
                         .HasColumnType("TEXT");
 
@@ -82,7 +79,6 @@ namespace EcommerceRefresh.Migrations
                         {
                             ProductId = 1,
                             CategoryId = 1,
-                            IsDeleted = false,
                             Price = 145m,
                             ProductName = "Ultraboost Light"
                         },
@@ -90,7 +86,6 @@ namespace EcommerceRefresh.Migrations
                         {
                             ProductId = 2,
                             CategoryId = 1,
-                            IsDeleted = false,
                             Price = 155m,
                             ProductName = "Gel-Nimbus 27"
                         },
@@ -98,7 +93,6 @@ namespace EcommerceRefresh.Migrations
                         {
                             ProductId = 3,
                             CategoryId = 2,
-                            IsDeleted = false,
                             Price = 85m,
                             ProductName = "Arizona Sandal"
                         },
@@ -106,7 +100,6 @@ namespace EcommerceRefresh.Migrations
                         {
                             ProductId = 4,
                             CategoryId = 2,
-                            IsDeleted = false,
                             Price = 50m,
                             ProductName = "Cushion Vista"
                         },
@@ -114,7 +107,6 @@ namespace EcommerceRefresh.Migrations
                         {
                             ProductId = 5,
                             CategoryId = 3,
-                            IsDeleted = false,
                             Price = 140m,
                             ProductName = "Copa Pure 3"
                         },
@@ -122,7 +114,6 @@ namespace EcommerceRefresh.Migrations
                         {
                             ProductId = 6,
                             CategoryId = 3,
-                            IsDeleted = false,
                             Price = 180m,
                             ProductName = "Phantom GX 2"
                         });
