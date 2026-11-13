@@ -18,7 +18,7 @@ namespace EcommerceRefresh.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<CategoryDto>>> GetAllCategories()
         {
-            var category = _categoryService.GetAllAsync();
+            var category = await _categoryService.GetAllAsync();
 
             if (category == null)
             {
@@ -32,7 +32,7 @@ namespace EcommerceRefresh.Controllers
 
         public async Task<ActionResult<CategoryDto>> GetById(int id)
         {
-            var category = _categoryService.GetByIdAsync(id);
+            var category = await _categoryService.GetByIdAsync(id);
 
             if (category == null)
             {
@@ -61,7 +61,6 @@ namespace EcommerceRefresh.Controllers
             }
 
             return Ok(update);
-
 
         }
     }
