@@ -26,7 +26,6 @@ namespace EcommerceRefresh.Data
                 new Product { ProductId = 5, ProductName = "Copa Pure 3", Price = 140, CategoryId = 3 },
                 new Product { ProductId = 6, ProductName = "Phantom GX 2", Price = 180, CategoryId = 3 }
             );
-
         }
     }
 }

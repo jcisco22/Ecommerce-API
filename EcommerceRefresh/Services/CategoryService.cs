@@ -1,4 +1,5 @@
 ﻿using EcommerceRefresh.Data;
+using EcommerceRefresh.DTO_s;
 using EcommerceRefresh.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,22 +10,28 @@ namespace EcommerceRefresh.Services
         Task<IEnumerable <Category?>> GetAllAsync();
         Task<Category?> GetByIdAsync(int id);
         Task<Category> CreateAsync(Category category);
-        Task<Category?> DeleteAsync();
-        Task<Category?> UpdateAsync(Category category);
+        Task<Category?> UpdateAsync(int id, UpdateCategoryDto dto);
     }
 
     public class CategoryService : ICategoryService
     {
         private readonly EcommerceDbContext _context;
 
-        public CategoryService(EcommerceDbContext categoryService)
+        public CategoryService(EcommerceDbContext context)
         {
-            _context = categoryService;
+            _context = context;
         }
 
         public async Task<IEnumerable<Category?>> GetAllAsync()
         {
             return await _context.Categories.ToListAsync();
+        }
+
+        public async Task<Category?> GetByIdAsync(int id)
+        {
+            var find = await _context.Categories.FindAsync(id);
+
+            return find;
         }
 
         public async Task<Category> CreateAsync(Category category)
@@ -36,7 +43,7 @@ namespace EcommerceRefresh.Services
             return create.Entity;
         }
 
-        public async Task<Category?> UpdateAsync(int id, Category category)
+        public async Task<Category?> UpdateAsync(int id, UpdateCategoryDto dto)
         {
             var category = await _context.Categories.FindAsync(id);
 
@@ -44,7 +51,7 @@ namespace EcommerceRefresh.Services
             {
                 return null;
             }
-            category.Name = 
+            category.Name = dto.Name;
 
             await _context.SaveChangesAsync();
 
