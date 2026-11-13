@@ -31,7 +31,7 @@ namespace EcommerceRefresh.Services
             return product;
         }
 
-        public async Task<Product> CreateAsync(Product product)
+        public async Task<Product?> CreateAsync(Product product)
         {
             var createProduct = await _context.Products.AddAsync(product);
 
