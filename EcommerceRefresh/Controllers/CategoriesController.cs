@@ -20,6 +20,12 @@ namespace EcommerceRefresh.Controllers
         {
             var category = await _categoryService.GetAllAsync();
 
+            var dto = category.Select(c => new CategoryDto
+            {
+                CategoryId = c.CategoryId,
+                Name = c.Name
+            });
+
             if (category == null)
             {
                 return NotFound();
@@ -34,6 +40,12 @@ namespace EcommerceRefresh.Controllers
         {
             var category = await _categoryService.GetByIdAsync(id);
 
+            var dto = new CategoryDto
+            {
+                CategoryId = category.CategoryId,
+                Name = category.Name
+            };
+
             if (category == null)
             {
                 return NotFound();
@@ -43,24 +55,41 @@ namespace EcommerceRefresh.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<CreateCategoryDto>> CreateCategory(Category category)
+        public async Task<ActionResult<CategoryDto>> CreateCategory(CreateCategoryDto dtocategory)
         {
+            var category = new Category
+            {
+                Name = dtocategory.Name
+            };
+
             var created = await _categoryService.CreateAsync(category);
 
-            return Ok(created);
+            var createdDto = new CategoryDto
+            {
+                CategoryId = created.CategoryId,
+                Name = created.Name
+            };
+
+            return Ok(createdDto);
         }
 
-        [HttpPut("{id}")]
-        public async Task<ActionResult<Category?>> UpdateCategory(int id, UpdateCategoryDto category)
-        {
-            var update = await _categoryService.UpdateAsync(id, category);
 
-            if (update == null)
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Category?>> UpdateCategory(int id, UpdateCategoryDto dto)
+        {
+            var category = new Category
+            {
+                Name = dto.Name
+            };
+
+            var updated = await _categoryService.UpdateAsync(id, category);
+
+            if (updated == null)
             {
                 return NotFound();
             }
 
-            return Ok(update);
+            return Ok(updated);
 
         }
     }

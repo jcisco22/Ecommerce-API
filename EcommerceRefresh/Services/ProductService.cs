@@ -21,7 +21,12 @@ namespace EcommerceRefresh.Services
 
         public async Task <IEnumerable<Product>> GetAllAsync()
         {
-            return await _context.Products.ToListAsync();
+            
+            return await _context.Products
+                .Include(p => p.Category)
+
+                .ToListAsync();
+
         }
 
         public async Task<Product?> GetByIdAsync(int id)
@@ -31,7 +36,7 @@ namespace EcommerceRefresh.Services
             return product;
         }
 
-        public async Task<Product?> CreateAsync(Product product)
+        public async Task<Product> CreateAsync(Product product)
         {
             var createProduct = await _context.Products.AddAsync(product);
 
