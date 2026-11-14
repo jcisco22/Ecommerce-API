@@ -8,11 +8,11 @@
 
         public int CategoryId { get; set; }
 
-        public Category Category { get; set; }
+        public Category? Category { get; set; }
 
         public List<SaleProduct> SaleProducts { get; set; } = new();
 
-        public bool IsDeleted { get; set; } = false;
+        //public bool IsDeleted { get; set; } 
 
     }
 }

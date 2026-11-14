@@ -21,36 +21,71 @@ namespace EcommerceRefresh.Controllers
         public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync()
         {
             var products = await _productService.GetAllAsync();
-            
+
             if (products == null)
             {
                 return NotFound();
             }
 
-            return Ok(products);
+            var dtos = products.Select(p => new ProductDto
+            {
+                ProductId = p.ProductId,
+                ProductName = p.ProductName,
+                Price = p.Price,
+                CategoryName = p.Category?.Name
+
+            }).ToList();
+
+            return Ok(dtos);
         }
 
         [HttpGet("{id}")]
 
         public async Task<ActionResult<ProductDto>> GetByIdAsync(int id)
         {
-            var products = await _productService.GetByIdAsync(id);
+            var product = await _productService.GetByIdAsync(id);
 
-            if (products == null)
+            if (product == null)
             {
                 return NotFound();
             }
 
-            return Ok(products);
+            var dto = new ProductDto
+            {
+                ProductId = product.ProductId,
+                ProductName = product.ProductName,
+                Price = product.Price,
+                CategoryName = product.Category?.Name
+            };
+
+
+            return Ok(dto);
         }
 
         [HttpPost]
 
-        public async Task<ActionResult<Product>> CreateAsync(Product product)
+        public async Task<ActionResult<ProductDto>> Create(CreateProductDto dtoProduct)
         {
+            var product = new Product
+            {
+                ProductName = dtoProduct.ProductName,
+                Price = dtoProduct.Price,
+                CategoryId = dtoProduct.CategoryId
+
+            };
+
             var created = await _productService.CreateAsync(product);
 
-            return Ok(created);
+            var createdProduct = new ProductDto
+            {
+                ProductId = created.ProductId,
+                ProductName = created.ProductName,
+                Price = created.Price,
+                CategoryName = created.Category?.Name
+            };
+
+
+            return Ok(createdProduct);
         }
     }
 }
