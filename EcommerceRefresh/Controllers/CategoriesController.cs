@@ -75,21 +75,22 @@ namespace EcommerceRefresh.Controllers
 
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<Category?>> UpdateCategory(int id, UpdateCategoryDto dto)
+        public async Task<ActionResult<CategoryDto?>> UpdateCategory(int id, UpdateCategoryDto dto)
         {
-            var category = new Category
-            {
-                Name = dto.Name
-            };
-
-            var updated = await _categoryService.UpdateAsync(id, category);
+            var updated = await _categoryService.UpdateAsync(id, dto);
 
             if (updated == null)
             {
                 return NotFound();
             }
 
-            return Ok(updated);
+            var display = new CategoryDto 
+            {
+                CategoryId = updated.CategoryId,
+                Name = updated.Name,
+            };
+
+            return Ok(display);
 
         }
     }
