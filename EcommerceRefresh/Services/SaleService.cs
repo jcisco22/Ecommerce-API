@@ -26,7 +26,7 @@ namespace EcommerceRefresh.Services
         public async Task<IEnumerable<Sale>> GetAllAsync()
         {
             return await _context.Sales.ToListAsync();
-        } 
+        }
 
         public async Task<Sale?> GetByIdAsync(int id)
         {
@@ -37,11 +37,12 @@ namespace EcommerceRefresh.Services
 
         public async Task<Sale> CreateAsync(Sale sale)
         {
-            var createSale = await _context.AddAsync(sale);
+            var createdSale = await _context.AddAsync(sale);
 
             await _context.SaveChangesAsync();
 
-            return createSale.Entity;
+            return createdSale.Entity;
         }
+
     }
 }
