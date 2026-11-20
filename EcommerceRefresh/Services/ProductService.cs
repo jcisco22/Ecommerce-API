@@ -31,14 +31,14 @@ namespace EcommerceRefresh.Services
         public async Task<Product?> GetByIdAsync(int id)
         {
             var product = await _context.Products.FindAsync(id);
-
+            
             return product;
         }
 
         public async Task<Product> CreateAsync(Product product)
         {
             var createProduct = await _context.Products.AddAsync(product);
-
+            
             await _context.SaveChangesAsync();
 
             return createProduct.Entity;
