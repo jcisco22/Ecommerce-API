@@ -41,24 +41,30 @@ namespace EcommerceRefresh.Services
                 .FirstOrDefaultAsync(s => s.SaleId == id);
         }
 
+
+
         public async Task<Sale?> CreateAsync(CreateSaleDto dto)
         {
-            var ids = dto.Items.Select(i => i.ProductId).ToList(); //contains id ints
+            var ids = dto.Items.Select(item => item.ProductId).ToList(); //contains id ints
 
             var products = await _context.Products                 //contains product entities
                 .Where(p => ids.Contains(p.ProductId))
                 .ToListAsync();
+
+            var missing = ids.Distinct()
+                .Except(products.Select(p => p.ProductId))
+                .ToList();
 
             if (products.Count != ids.Distinct().Count()) return null;   // validation check, an id doesn't exist
 
             var sale = new Sale
             {
                 Date = DateTime.UtcNow,
-                SaleProducts = dto.Items.Select(i => new SaleProduct
+                SaleProducts = dto.Items.Select(item => new SaleProduct
                 {
-                    ProductId = i.ProductId,
-                    Quantity = i.Quantity,
-                    PriceAtSale = products.First(p => p.ProductId == i.ProductId).Price
+                    ProductId = item.ProductId,
+                    Quantity = item.Quantity, //
+                    PriceAtSale = products.First(p => p.ProductId == item.ProductId).Price
                 }).ToList()
             };
 
