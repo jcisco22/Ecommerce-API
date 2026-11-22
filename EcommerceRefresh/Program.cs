@@ -11,6 +11,7 @@ builder.Services.AddDbContext<EcommerceDbContext>(options => options.UseSqlite(b
 
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<ISaleService, SaleService>();
 
 var app = builder.Build();
 app.MapControllers();

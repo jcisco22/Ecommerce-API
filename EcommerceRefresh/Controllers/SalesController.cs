@@ -16,7 +16,7 @@ namespace EcommerceRefresh.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Sale>>> GetAllAsync()
+        public async Task<ActionResult<IEnumerable<SaleDto>>> GetAllAsync()
         {
             var sale = await _service.GetAllAsync();
 
@@ -37,12 +37,12 @@ namespace EcommerceRefresh.Controllers
                 return NotFound();
             }
 
-            return Ok(sale);
+            return Ok(saleDtos);
 
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Sale>> GetByIdAsync(int id)
+        public async Task<ActionResult<SaleDto>> GetByIdAsync(int id)
         {
             var sale = await _service.GetByIdAsync(id);
 
@@ -63,7 +63,7 @@ namespace EcommerceRefresh.Controllers
             {
                 return NotFound();
             }
-            return Ok(sale);
+            return Ok(saleDto);
         }
 
 

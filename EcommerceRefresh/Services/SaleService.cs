@@ -59,11 +59,11 @@ namespace EcommerceRefresh.Services
 
             var sale = new Sale
             {
-                Date = DateTime.UtcNow,
+                Date = DateOnly.FromDateTime(DateTime.UtcNow),
                 SaleProducts = dto.Items.Select(item => new SaleProduct
                 {
                     ProductId = item.ProductId,
-                    Quantity = item.Quantity, //
+                    Quantity = item.Quantity, 
                     PriceAtSale = products.First(p => p.ProductId == item.ProductId).Price
                 }).ToList()
             };
