@@ -12,7 +12,7 @@
 
         public List<SaleProduct> SaleProducts { get; set; } = new();
 
-        //public bool IsDeleted { get; set; } 
+        public bool IsDeleted { get; set; }
 
     }
 }

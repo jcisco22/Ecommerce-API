@@ -9,6 +9,7 @@ namespace EcommerceRefresh.Services
         Task<IEnumerable<Product>> GetAllAsync();
         Task<Product?> GetByIdAsync(int id);
         Task<Product> CreateAsync(Product product);
+        Task<Product> DeleteAsync(int id);
     }
     public class ProductService : IProductService
     {
@@ -43,6 +44,19 @@ namespace EcommerceRefresh.Services
 
             return createProduct.Entity;
            
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var product = await _context.Products.FindAsync(id);
+
+            if (product == null)
+            {
+                return false;
+            }
+            product.IsDeleted = true;
+            await _context.SaveChangesAsync();
+            return true;
         }
     }
 }
