@@ -88,11 +88,19 @@ namespace EcommerceRefresh.Controllers
             return Ok(createdProduct);
         }
 
-        [HttpDelete]
+        [HttpDelete("{id}")]
 
-        public async Task<ActionResult<ProductDto>Delete(int id)
+        public async Task<IActionResult>Delete(int id)
         {
-            var
+            var success = await _productService.DeleteAsync(id);
+
+            if (!success)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+
         }
     }
 }

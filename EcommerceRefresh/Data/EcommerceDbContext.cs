@@ -18,6 +18,7 @@ namespace EcommerceRefresh.Data
                 new Category { CategoryId = 3, Name = "Football Boots" }
             );
 
+            modelBuilder.Entity<Product>().HasQueryFilter(p => !p.IsDeleted);
             modelBuilder.Entity<Product>().HasData(
                 new Product { ProductId = 1, ProductName = "Ultraboost Light", Price = 145, CategoryId = 1 },
                 new Product { ProductId = 2, ProductName = "Gel-Nimbus 27", Price = 155, CategoryId = 1 },
