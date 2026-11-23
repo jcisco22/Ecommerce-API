@@ -1,12 +1,13 @@
 ﻿using EcommerceRefresh.Data;
 using EcommerceRefresh.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcommerceRefresh.Services
 { 
     public interface IProductService
     {
-        Task<IEnumerable<Product>> GetAllAsync();
+        Task<IEnumerable<Product>> GetAllAsync(int page, int pageSize);
         Task<Product?> GetByIdAsync(int id);
         Task<Product> CreateAsync(Product product);
         Task<bool> DeleteAsync(int id);
@@ -20,11 +21,14 @@ namespace EcommerceRefresh.Services
             _context = context;
         }
 
-        public async Task <IEnumerable<Product>> GetAllAsync()
+        public async Task <IEnumerable<Product>> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             
             return await _context.Products
                 .Include(p => p.Category)
+                .OrderBy(p => p.ProductId)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync();
 
         }
