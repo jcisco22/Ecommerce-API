@@ -18,8 +18,11 @@ namespace EcommerceRefresh.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync(int page, int pageSize)
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync(int page, int pageSize,int pageNumber)
         {
+            pageNumber = Math.Max(pageNumber, 1);
+            pageSize = Math.Clamp(pageSize, 1, 50);
+
             var products = await _productService.GetAllAsync(page, pageSize);
 
             if (products == null)

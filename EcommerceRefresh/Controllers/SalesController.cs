@@ -16,9 +16,12 @@ namespace EcommerceRefresh.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SaleDto>>> GetAllAsync()
+        public async Task<ActionResult<IEnumerable<SaleDto>>> GetAllAsync(int page, int pageSize, int pageNumber)
         {
-            var sale = await _service.GetAllAsync();
+            pageNumber = Math.Max(pageNumber, 1);
+            pageSize = Math.Clamp(pageSize, 1, 50);
+
+            var sale = await _service.GetAllAsync(page,pageSize);
 
             var saleDtos = sale.Select(s => new SaleDto
             {

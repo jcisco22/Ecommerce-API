@@ -22,6 +22,7 @@ namespace EcommerceRefresh.Services
         }
 
         public async Task <IEnumerable<Product>> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+
         {
             
             return await _context.Products

@@ -1,6 +1,7 @@
 ﻿using EcommerceRefresh.Data;
 using EcommerceRefresh.DTO_s;
 using EcommerceRefresh.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcommerceRefresh.Services
@@ -8,7 +9,7 @@ namespace EcommerceRefresh.Services
 
     public interface ISaleService
     {
-        Task<IEnumerable<Sale>> GetAllAsync();
+        Task<IEnumerable<Sale>> GetAllAsync(int page, int pageSize);
         Task<Sale?> GetByIdAsync(int id);
         Task<Sale?> CreateAsync(CreateSaleDto sale);    
     }
@@ -23,11 +24,13 @@ namespace EcommerceRefresh.Services
         }
 
 
-        public async Task<IEnumerable<Sale>> GetAllAsync()
+        public async Task<IEnumerable<Sale>> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             return await _context.Sales
                 .Include(sp => sp.SaleProducts)
                 .ThenInclude(sp => sp.Product)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync();
 
 
@@ -40,8 +43,6 @@ namespace EcommerceRefresh.Services
                 .ThenInclude(sp => sp.Product)
                 .FirstOrDefaultAsync(s => s.SaleId == id);
         }
-
-
 
         public async Task<Sale?> CreateAsync(CreateSaleDto dto)
         {
