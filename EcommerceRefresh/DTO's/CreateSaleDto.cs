@@ -4,6 +4,7 @@ namespace EcommerceRefresh.DTO_s
 {
     public class CreateSaleDto
     {
+        [Required, MinLength(1)]
         public List<SaleItemDto> Items { get; set; }
     }
 
