@@ -1,4 +1,5 @@
 ﻿using EcommerceRefresh.Data;
+using EcommerceRefresh.DTO_s;
 using EcommerceRefresh.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,7 @@ namespace EcommerceRefresh.Services
         Task<IEnumerable<Product>> GetAllAsync(int page, int pageSize);
         Task<Product?> GetByIdAsync(int id);
         Task<Product> CreateAsync(Product product);
+        Task<Product?> UpdateAsync(int id, UpdateProductDto dto);
         Task<bool> DeleteAsync(int id);
     }
     public class ProductService : IProductService
@@ -49,6 +51,25 @@ namespace EcommerceRefresh.Services
 
             return createProduct.Entity;
            
+        }
+
+        public async Task<Product?> UpdateAsync(int id, UpdateProductDto dto)
+        {
+            var product = await _context.Products
+                .Where(p => !p.IsDeleted)
+                .FirstOrDefaultAsync(p => p.ProductId == id);
+
+            if (product == null)
+            {
+                return null;
+            }
+
+            product.ProductName = dto.ProductName;
+            product.CategoryId = dto.CategoryId;
+
+            await _context.SaveChangesAsync();
+
+            return product;
         }
 
         public async Task<bool> DeleteAsync(int id)

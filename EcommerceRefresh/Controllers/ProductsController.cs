@@ -91,6 +91,29 @@ namespace EcommerceRefresh.Controllers
             return Ok(createdProduct);
         }
 
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<ProductDto>> UpdateProduct(int id, UpdateProductDto dto)
+        {
+            var updated = await _productService.UpdateAsync(id, dto);
+
+            if (updated == null)
+            {
+                return NotFound();
+            }
+
+            var productDto = new ProductDto
+            {
+                ProductId = updated.ProductId,
+                ProductName = updated.ProductName,
+                Price = updated.Price,
+                CategoryName = updated.Category?.Name
+            };
+
+            return Ok(productDto);
+        }
+
+
         [HttpDelete("{id}")]
 
         public async Task<IActionResult>Delete(int id)
