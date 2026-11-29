@@ -1,6 +1,5 @@
 ﻿namespace EcommerceRefresh.Models
-{
-    public class Sale
+{    public class Sale
     {
         public int SaleId { get; set; }
         public DateOnly Date { get; set; }

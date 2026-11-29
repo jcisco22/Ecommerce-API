@@ -7,7 +7,6 @@ namespace EcommerceRefresh.DTO_s
         [Required, MinLength(1)]
         public List<SaleItemDto> Items { get; set; }
     }
-
     public class SaleItemDto
     {
         [Range(1, int.MaxValue)]
@@ -16,7 +15,5 @@ namespace EcommerceRefresh.DTO_s
         [Range(1, int.MaxValue)]
         public int Quantity { get; set; }
     }
-
-
 }
 

@@ -9,7 +9,6 @@ namespace EcommerceRefresh.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-
         private readonly IProductService _productService;
 
         public ProductsController(IProductService productService)
@@ -60,8 +59,6 @@ namespace EcommerceRefresh.Controllers
                 Price = product.Price,
                 CategoryName = product.Category?.Name
             };
-
-
             return Ok(dto);
         }
 
@@ -91,7 +88,6 @@ namespace EcommerceRefresh.Controllers
             return Ok(createdProduct);
         }
 
-
         [HttpPut("{id}")]
         public async Task<ActionResult<ProductDto>> UpdateProduct(int id, UpdateProductDto dto)
         {
@@ -112,7 +108,6 @@ namespace EcommerceRefresh.Controllers
 
             return Ok(productDto);
         }
-
 
         [HttpDelete("{id}")]
 

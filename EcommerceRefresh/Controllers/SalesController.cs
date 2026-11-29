@@ -1,5 +1,4 @@
 ﻿using EcommerceRefresh.DTO_s;
-using EcommerceRefresh.Models;
 using EcommerceRefresh.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,7 +20,7 @@ namespace EcommerceRefresh.Controllers
             pageNumber = Math.Max(pageNumber, 1);
             pageSize = Math.Clamp(pageSize, 1, 50);
 
-            var sale = await _service.GetAllAsync(page,pageSize);
+            var sale = await _service.GetAllAsync(page, pageSize);
 
             var saleDtos = sale.Select(s => new SaleDto
             {
@@ -90,7 +89,7 @@ namespace EcommerceRefresh.Controllers
                     PriceAtSale = sp.PriceAtSale
                 }).ToList()
             };
-            return Ok(saleDto); 
+            return Ok(saleDto);
         }
 
 

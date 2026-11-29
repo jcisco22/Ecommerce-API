@@ -32,8 +32,6 @@ namespace EcommerceRefresh.Services
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
-
-
         }
 
         public async Task<Sale?> GetByIdAsync(int id)
@@ -73,6 +71,5 @@ namespace EcommerceRefresh.Services
             await _context.SaveChangesAsync();
             return sale;
         }
-
     }
 }

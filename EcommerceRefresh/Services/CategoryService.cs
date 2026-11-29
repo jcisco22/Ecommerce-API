@@ -57,6 +57,5 @@ namespace EcommerceRefresh.Services
 
             return category;
         }
-
     }
 }
