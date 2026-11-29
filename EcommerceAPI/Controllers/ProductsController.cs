@@ -17,17 +17,12 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync(int page, int pageSize,int pageNumber)
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync(int pageNumber = 1, int pageSize = 10)
         {
             pageNumber = Math.Max(pageNumber, 1);
             pageSize = Math.Clamp(pageSize, 1, 50);
 
-            var products = await _productService.GetAllAsync(page, pageSize);
-
-            if (products == null)
-            {
-                return NotFound();
-            }
+            var products = await _productService.GetAllAsync(pageNumber, pageSize);
 
             var dtos = products.Select(p => new ProductDto
             {

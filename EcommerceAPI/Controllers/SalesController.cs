@@ -15,14 +15,14 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SaleDto>>> GetAllAsync(int page, int pageSize, int pageNumber)
+        public async Task<ActionResult<IEnumerable<SaleDto>>> GetAllAsync(int pageNumber = 1, int pageSize = 10 )
         {
             pageNumber = Math.Max(pageNumber, 1);
             pageSize = Math.Clamp(pageSize, 1, 50);
 
-            var sale = await _service.GetAllAsync(page, pageSize);
+            var sales = await _service.GetAllAsync(pageNumber, pageSize);
 
-            var saleDtos = sale.Select(s => new SaleDto
+            var saleDtos = sales.Select(s => new SaleDto
             {
                 SaleId = s.SaleId,
                 Date = s.Date,
@@ -34,13 +34,7 @@ namespace EcommerceAPI.Controllers
                 }).ToList()
             }).ToList();
 
-            if (sale == null)
-            {
-                return NotFound();
-            }
-
             return Ok(saleDtos);
-
         }
 
         [HttpGet("{id}")]

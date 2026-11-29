@@ -27,6 +27,7 @@ namespace EcommerceAPI.Services
         public async Task<IEnumerable<Sale>> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             return await _context.Sales
+                .IgnoreQueryFilters()
                 .Include(sp => sp.SaleProducts)
                 .ThenInclude(sp => sp.Product)
                 .Skip((page - 1) * pageSize)
@@ -37,6 +38,7 @@ namespace EcommerceAPI.Services
         public async Task<Sale?> GetByIdAsync(int id)
         {
             return await _context.Sales
+                .IgnoreQueryFilters()
                 .Include(sp => sp.SaleProducts)
                 .ThenInclude(sp => sp.Product)
                 .FirstOrDefaultAsync(s => s.SaleId == id);
