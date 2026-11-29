@@ -76,6 +76,9 @@ namespace EcommerceRefresh.Controllers
         {
             var sale = await _service.CreateAsync(dto);
 
+            if (sale == null)
+                return BadRequest("One or more ProductIds do not exist.");
+
             var saleDto = new SaleDto
             {
                 SaleId = sale.SaleId,
