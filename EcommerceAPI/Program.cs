@@ -14,7 +14,6 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ISaleService, SaleService>();
 
 var app = builder.Build();
-app.MapControllers();
 
 if (app.Environment.IsDevelopment())
 {
@@ -22,6 +21,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+
 app.UseHttpsRedirection();
+app.MapControllers();
 app.Run();
 

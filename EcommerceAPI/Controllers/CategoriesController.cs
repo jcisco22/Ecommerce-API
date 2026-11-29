@@ -1,6 +1,7 @@
 ﻿using EcommerceAPI.DTO_s;
 using EcommerceAPI.Models;
 using EcommerceAPI.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
@@ -18,20 +19,20 @@ namespace EcommerceAPI.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<CategoryDto>>> GetAllCategories()
         {
-            var category = await _categoryService.GetAllAsync();
+            var categories = await _categoryService.GetAllAsync();
 
-            var dto = category.Select(c => new CategoryDto
+            var dtos = categories.Select(c => new CategoryDto
             {
                 CategoryId = c.CategoryId,
                 Name = c.Name
             });
 
-            if (category == null)
+            if (categories == null)
             {
                 return NotFound();
             }
 
-            return Ok(category);
+            return Ok(dtos);
         }
 
         [HttpGet("{id}")]
@@ -39,6 +40,11 @@ namespace EcommerceAPI.Controllers
         public async Task<ActionResult<CategoryDto>> GetById(int id)
         {
             var category = await _categoryService.GetByIdAsync(id);
+            
+            if (category == null)
+            {
+                return NotFound();
+            }
 
             var dto = new CategoryDto
             {
@@ -46,12 +52,7 @@ namespace EcommerceAPI.Controllers
                 Name = category.Name
             };
 
-            if (category == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(category);
+            return Ok(dto);
         }
 
         [HttpPost]
@@ -75,7 +76,7 @@ namespace EcommerceAPI.Controllers
 
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<CategoryDto?>> UpdateCategory(int id, UpdateCategoryDto dto)
+        public async Task<ActionResult<CategoryDto>> UpdateCategory(int id, UpdateCategoryDto dto)
         {
             var updated = await _categoryService.UpdateAsync(id, dto);
 

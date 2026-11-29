@@ -42,6 +42,11 @@ namespace EcommerceAPI.Controllers
         {
             var sale = await _service.GetByIdAsync(id);
 
+            if (sale == null)
+            {
+                return NotFound();
+            }
+
             var saleDto = new SaleDto
             {
                 SaleId = sale.SaleId,
@@ -55,10 +60,6 @@ namespace EcommerceAPI.Controllers
 
             };
 
-            if (sale == null)
-            {
-                return NotFound();
-            }
             return Ok(saleDto);
         }
 
