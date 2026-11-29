@@ -25,15 +25,16 @@ Requires the .NET 10 SDK and the EF Core CLI (`dotnet tool install --global dotn
 ```
 git clone https://github.com/jcisco22/Ecommerce-API.git
 
-cd "Ecommerce-API/Ecommerce API"
+cd "Ecommerce-API/EcommerceAPI"
 
 dotnet ef database update
 
-dotnet run
+dotnet run --launch-profile https
 ```
-Swagger: http://localhost:5209/swagger/
+Swagger: https://localhost:7142/swagger
 
 Postman Collection :
+Ecommerce API.postman_collection.json
 
 ## Seeding Data
 I seeded the Category table with three predefined categories and the Product table with six products, each assigned to a category through its CategoryId foreign key.

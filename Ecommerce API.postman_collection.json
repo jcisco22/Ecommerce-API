@@ -145,7 +145,7 @@
           }
         },
         "url": {
-          "raw": "https://localhost:7142/api/Products/",
+          "raw": "https://localhost:7142/api/Categories/",
           "protocol": "https",
           "host": [
             "localhost"
@@ -153,7 +153,7 @@
           "port": "7142",
           "path": [
             "api",
-            "Products",
+            "Categories",
             ""
           ]
         }
