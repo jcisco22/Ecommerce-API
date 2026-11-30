@@ -1,7 +1,6 @@
 ﻿using EcommerceAPI.Data;
 using EcommerceAPI.DTO_s;
 using EcommerceAPI.Models;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcommerceAPI.Services
@@ -11,25 +10,26 @@ namespace EcommerceAPI.Services
     {
         Task<IEnumerable<Sale>> GetAllAsync(int page, int pageSize);
         Task<Sale?> GetByIdAsync(int id);
-        Task<Sale?> CreateAsync(CreateSaleDto sale);    
+        Task<Sale?> CreateAsync(CreateSaleDto dto);
     }
     public class SaleService : ISaleService
     {
 
         private readonly EcommerceDbContext _context;
-        
+
         public SaleService(EcommerceDbContext context)
         {
             _context = context;
         }
 
 
-        public async Task<IEnumerable<Sale>> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+        public async Task<IEnumerable<Sale>> GetAllAsync(int page = 1, int pageSize = 10)
         {
             return await _context.Sales
                 .IgnoreQueryFilters()
-                .Include(sp => sp.SaleProducts)
+                .Include(s => s.SaleProducts)
                 .ThenInclude(sp => sp.Product)
+                .OrderBy(s => s.SaleId)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
@@ -39,7 +39,7 @@ namespace EcommerceAPI.Services
         {
             return await _context.Sales
                 .IgnoreQueryFilters()
-                .Include(sp => sp.SaleProducts)
+                .Include(s => s.SaleProducts)
                 .ThenInclude(sp => sp.Product)
                 .FirstOrDefaultAsync(s => s.SaleId == id);
         }
@@ -47,14 +47,11 @@ namespace EcommerceAPI.Services
         public async Task<Sale?> CreateAsync(CreateSaleDto dto)
         {
             var ids = dto.Items.Select(item => item.ProductId).ToList(); //contains id ints
+            if (ids.Count != ids.Distinct().Count()) return null; // filter out same product listed twice
 
             var products = await _context.Products                 //contains product entities
                 .Where(p => ids.Contains(p.ProductId))
                 .ToListAsync();
-
-            var missing = ids.Distinct()
-                .Except(products.Select(p => p.ProductId))
-                .ToList();
 
             if (products.Count != ids.Distinct().Count()) return null;   // validation check, an id doesn't exist
 
@@ -64,7 +61,7 @@ namespace EcommerceAPI.Services
                 SaleProducts = dto.Items.Select(item => new SaleProduct
                 {
                     ProductId = item.ProductId,
-                    Quantity = item.Quantity, 
+                    Quantity = item.Quantity,
                     PriceAtSale = products.First(p => p.ProductId == item.ProductId).Price
                 }).ToList()
             };

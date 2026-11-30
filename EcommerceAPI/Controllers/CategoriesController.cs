@@ -1,7 +1,6 @@
 ﻿using EcommerceAPI.DTO_s;
 using EcommerceAPI.Models;
 using EcommerceAPI.Services;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
@@ -40,7 +39,7 @@ namespace EcommerceAPI.Controllers
         public async Task<ActionResult<CategoryDto>> GetById(int id)
         {
             var category = await _categoryService.GetByIdAsync(id);
-            
+
             if (category == null)
             {
                 return NotFound();
@@ -85,7 +84,7 @@ namespace EcommerceAPI.Controllers
                 return NotFound();
             }
 
-            var display = new CategoryDto 
+            var display = new CategoryDto
             {
                 CategoryId = updated.CategoryId,
                 Name = updated.Name,

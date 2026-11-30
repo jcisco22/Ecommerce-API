@@ -71,8 +71,9 @@ namespace EcommerceAPI.Controllers
             var sale = await _service.CreateAsync(dto);
 
             if (sale == null)
-                return BadRequest("One or more ProductIds do not exist.");
+                return BadRequest("Each product must exist and appear only once in a sale.");
 
+            
             var saleDto = new SaleDto
             {
                 SaleId = sale.SaleId,
@@ -84,6 +85,7 @@ namespace EcommerceAPI.Controllers
                     PriceAtSale = sp.PriceAtSale
                 }).ToList()
             };
+
             return Ok(saleDto);
         }
 
