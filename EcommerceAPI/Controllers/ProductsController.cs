@@ -71,6 +71,11 @@ namespace EcommerceAPI.Controllers
 
             var created = await _productService.CreateAsync(product);
 
+            if (created == null)
+            {
+                return BadRequest("Category does not exist.");
+            }
+
             var createdProduct = new ProductDto
             {
                 ProductId = created.ProductId,
@@ -90,7 +95,7 @@ namespace EcommerceAPI.Controllers
 
             if (updated == null)
             {
-                return NotFound();
+                return NotFound("Product or category not found.");
             }
 
             var productDto = new ProductDto

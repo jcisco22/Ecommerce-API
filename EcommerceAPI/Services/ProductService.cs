@@ -10,7 +10,7 @@ namespace EcommerceAPI.Services
     {
         Task<IEnumerable<Product>> GetAllAsync(int page, int pageSize);
         Task<Product?> GetByIdAsync(int id);
-        Task<Product> CreateAsync(Product product);
+        Task<Product?> CreateAsync(Product product);
         Task<Product?> UpdateAsync(int id, UpdateProductDto dto);
         Task<bool> DeleteAsync(int id);
     }
@@ -45,11 +45,17 @@ namespace EcommerceAPI.Services
 
         public async Task<Product> CreateAsync(Product product)
         {
-            var createProduct = await _context.Products.AddAsync(product);
-            
-            await _context.SaveChangesAsync();
 
-            return createProduct.Entity;
+            var categoryExists = await _context.Categories.AnyAsync(c => c.CategoryId == product.CategoryId);
+
+            if (!categoryExists)
+            {
+                return null;
+            }
+
+            _context.Products.Add(product);            
+            await _context.SaveChangesAsync();
+            return product;
            
         }
 
