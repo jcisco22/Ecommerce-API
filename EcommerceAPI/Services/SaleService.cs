@@ -23,7 +23,7 @@ namespace EcommerceAPI.Services
         }
 
 
-        public async Task<IEnumerable<Sale>> GetAllAsync(int page = 1, int pageSize = 10)
+        public async Task<IEnumerable<Sale>> GetAllAsync(int page, int pageSize)
         {
             return await _context.Sales
                 .IgnoreQueryFilters()
@@ -47,7 +47,8 @@ namespace EcommerceAPI.Services
         public async Task<Sale?> CreateAsync(CreateSaleDto dto)
         {
             var ids = dto.Items.Select(item => item.ProductId).ToList(); //contains id ints
-            if (ids.Count != ids.Distinct().Count()) return null; // filter out same product listed twice
+
+            if (ids.Count != ids.Distinct().Count()) return null; // if same productId listed twice reject the whole sale by returning null
 
             var products = await _context.Products                 //contains product entities
                 .Where(p => ids.Contains(p.ProductId))
