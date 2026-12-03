@@ -14,7 +14,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"productName\": \"2999999th Test\",\r\n    \"categoryId\": 1,\r\n    \"price\": 120\r\n}\r\n\r\n",
+          "raw": "{\r\n    \"productName\": \"2nd December\",\r\n    \"categoryId\": 1,\r\n    \"price\": 120\r\n}\r\n\r\n",
           "options": {
             "raw": {
               "language": "json"
@@ -74,7 +74,17 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "https://localhost:7142/api/Products/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7142",
+          "path": [
+            "api",
+            "Products",
+            "1"
+          ]
         }
       },
       "response": []
@@ -86,7 +96,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n\"ProductName\" : \"299999999th Nov\",\r\n\"categoryId\" : 1\r\n}",
+          "raw": "{\r\n\"ProductName\" : \"2nd deccc\",\r\n\"categoryId\" : 1\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -94,7 +104,7 @@
           }
         },
         "url": {
-          "raw": "https://localhost:7142/api/Products/16",
+          "raw": "https://localhost:7142/api/Products/9",
           "protocol": "https",
           "host": [
             "localhost"
@@ -103,7 +113,7 @@
           "path": [
             "api",
             "Products",
-            "16"
+            "9"
           ]
         }
       },
@@ -115,7 +125,7 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://localhost:7142/api/Products/16",
+          "raw": "https://localhost:7142/api/Products/1",
           "protocol": "https",
           "host": [
             "localhost"
@@ -124,7 +134,7 @@
           "path": [
             "api",
             "Products",
-            "16"
+            "1"
           ]
         }
       },
@@ -137,7 +147,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"Name\": \"New Category\"\r\n}",
+          "raw": "{\r\n    \"Name\": \"2nd December\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -186,7 +196,17 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "https://localhost:7142/api/Categories/6",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7142",
+          "path": [
+            "api",
+            "Categories",
+            "6"
+          ]
         }
       },
       "response": []
@@ -198,7 +218,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"Name\" : \"28th test\"\r\n}",
+          "raw": "{\r\n    \"Name\" : \"put test 2nd dec\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -228,7 +248,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"id\" : 10\r\n}",
+          "raw": "{\r\n    \"productName\": \"27th test (delete)\",\r\n    \"categoryId\": 1\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -236,7 +256,7 @@
           }
         },
         "url": {
-          "raw": "https://localhost:7142/api/products/?page=1&pageSize=10",
+          "raw": "https://localhost:7142/api/sales/?pageNumber=1&pageSize=10",
           "protocol": "https",
           "host": [
             "localhost"
@@ -244,12 +264,12 @@
           "port": "7142",
           "path": [
             "api",
-            "products",
+            "sales",
             ""
           ],
           "query": [
             {
-              "key": "page",
+              "key": "pageNumber",
               "value": "1"
             },
             {
@@ -268,7 +288,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n            \"items\": [\r\n            {\r\n                \"productId\": \"Cushion Vista\",\r\n                \"quantity\": 4\r\n            }\r\n        ]\r\n    }",
+          "raw": "{\r\n            \"items\": [\r\n            {\r\n                \"productId\": 1,\r\n                \"quantity\": 4\r\n            }\r\n        ]\r\n    }",
           "options": {
             "raw": {
               "language": "json"
@@ -276,7 +296,7 @@
           }
         },
         "url": {
-          "raw": "https://localhost:7142/api/Sales/",
+          "raw": "https://localhost:7142/api/Sales/1",
           "protocol": "https",
           "host": [
             "localhost"
@@ -285,7 +305,7 @@
           "path": [
             "api",
             "Sales",
-            ""
+            "1"
           ]
         }
       },
@@ -298,7 +318,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n            \"items\": [\r\n            {\r\n                \"productId\": 49,\r\n                \"quantity\": 7\r\n            },\r\n            {\r\n                \"productId\": 1,\r\n                \"quantity\": 12\r\n            }\r\n        ]\r\n    }",
+          "raw": "{\r\n            \"items\": [\r\n            {\r\n                \"productId\": 3,\r\n                \"quantity\": 7\r\n            }\r\n\r\n        ]\r\n    }",
           "options": {
             "raw": {
               "language": "json"
