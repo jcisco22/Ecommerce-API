@@ -23,7 +23,7 @@ namespace EcommerceAPI.Services
             _context = context;
         }
 
-        public async Task <IEnumerable<Product>> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+        public async Task <IEnumerable<Product>> GetAllAsync(int page = 1, int pageSize = 10)
 
         {
             
@@ -43,7 +43,7 @@ namespace EcommerceAPI.Services
             return product;
         }
 
-        public async Task<Product> CreateAsync(Product product)
+        public async Task<Product?> CreateAsync(Product product)
         {
 
             var categoryExists = await _context.Categories.AnyAsync(c => c.CategoryId == product.CategoryId);
@@ -62,7 +62,6 @@ namespace EcommerceAPI.Services
         public async Task<Product?> UpdateAsync(int id, UpdateProductDto dto)
         {
             var product = await _context.Products
-                .Where(p => !p.IsDeleted)
                 .FirstOrDefaultAsync(p => p.ProductId == id);
 
             if (product == null)
