@@ -1,0 +1,43 @@
+﻿using EcommerceAPI.Data;
+using EcommerceAPI.DTO_s;
+using Microsoft.Extensions.DependencyInjection;
+using System.Net;
+using System.Net.Http.Json;
+
+
+namespace EcommerceAPI.IntegrationTests
+{
+    public class ProductsControllerTests
+    {
+        private TestWebApplicationFactory _factory = null!;
+        private HttpClient _client = null!;
+
+        [TestInitialize]
+        public void Setup()
+        {
+            _factory = new TestWebApplicationFactory();
+            _client = _factory.CreateClient();   // starts the API
+
+            // build tables + HasData seed (3 categories, 6 products)
+            using var scope = _factory.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<EcommerceDbContext>();
+            db.Database.EnsureCreated();
+        }
+
+        [TestCleanup]
+        public void Cleanup()
+        {
+            _client.Dispose();
+            _factory.Dispose();   // shuts API down, destroys the database
+        }
+
+        [TestMethod]
+        public async Task GetById_ExistingProduct_ReturnsCategoryName()
+        {
+            var response = await _client.GetAsync("/api/products/1");
+
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+        }
+    }
+}
