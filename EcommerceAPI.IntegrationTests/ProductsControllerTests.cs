@@ -7,6 +7,7 @@ using System.Net.Http.Json;
 
 namespace EcommerceAPI.IntegrationTests
 {
+    [TestClass]
     public class ProductsControllerTests
     {
         private TestWebApplicationFactory _factory = null!;
@@ -38,6 +39,8 @@ namespace EcommerceAPI.IntegrationTests
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
 
+            var product = await response.Content.ReadFromJsonAsync<ProductDto>();
+            Assert.AreEqual("Running Shoes", product!.CategoryName);
         }
     }
 }
