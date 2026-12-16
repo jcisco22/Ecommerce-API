@@ -42,5 +42,37 @@ namespace EcommerceAPI.IntegrationTests
             var product = await response.Content.ReadFromJsonAsync<ProductDto>();
             Assert.AreEqual("Running Shoes", product!.CategoryName);
         }
+
+        [TestMethod]
+
+        public async Task Update_NonExistentCategory_ReturnsNotFound()
+        {
+            var dto = new UpdateProductDto
+            {
+                ProductName = "UPDATED",
+                CategoryId = 99
+            };
+
+            var response = await _client.PutAsJsonAsync("/api/products/1", dto);
+
+
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [TestMethod]
+
+        public async Task GetById_NonExistentId_Returns404()
+        {
+            var response = await _client.GetAsync("/api/products/111");
+
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [TestMethod]
+        public async Task GetById_NonNumericId_ReturnsBadRequest()
+        {
+            var response = await _client.GetAsync("/api/products/abc");
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        }
     }
 }
