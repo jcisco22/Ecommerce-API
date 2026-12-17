@@ -1,6 +1,7 @@
 ﻿using EcommerceAPI.Data;
 using EcommerceAPI.DTO_s;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
 using System.Net.Http.Json;
@@ -103,8 +104,9 @@ namespace EcommerceAPI.IntegrationTests
 
             var response = await _client.PostAsJsonAsync("api/Products/", dto);
 
-            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);   
+
+            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
 
             var get = await _client.GetAsync($"/api/products/{created!.ProductId}"); //Uses the ProductId of "created" to populate the url, fetching the id of the "created" record 
 
@@ -128,6 +130,17 @@ namespace EcommerceAPI.IntegrationTests
             var response = await _client.PostAsJsonAsync("api/Products/", dto);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
 
+            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
+            var id = created!.ProductId;
+
+            var delete = await _client.DeleteAsync($"/api/products/{created!.ProductId}");
+            Assert.AreEqual(HttpStatusCode.NoContent, delete.StatusCode);
+
+            var get = await _client.GetAsync("api/products/");
+            Assert.AreEqual(HttpStatusCode.OK, get.StatusCode);
+
+            var products = await get.Content.ReadFromJsonAsync<List<ProductDto>>();
+            Assert.IsFalse(products!.Any(p => p.ProductId == id));
 
         }
     }
