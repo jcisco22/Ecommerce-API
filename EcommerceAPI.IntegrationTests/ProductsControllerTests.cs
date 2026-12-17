@@ -97,12 +97,14 @@ namespace EcommerceAPI.IntegrationTests
             var dto = new CreateProductDto
             {
                 ProductName = "Test1231321",
+                Price = 123,
                 CategoryId = 1
             };
 
             var response = await _client.PostAsJsonAsync("api/Products/", dto);
-            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
 
+            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);   
 
             var get = await _client.GetAsync($"/api/products/{created!.ProductId}"); //Uses the ProductId of "created" to populate the url, fetching the id of the "created" record 
 
