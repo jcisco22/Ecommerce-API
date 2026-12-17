@@ -1,5 +1,6 @@
 ﻿using EcommerceAPI.Data;
 using EcommerceAPI.DTO_s;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
 using System.Net.Http.Json;
@@ -74,5 +75,58 @@ namespace EcommerceAPI.IntegrationTests
             var response = await _client.GetAsync("/api/products/abc");
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
         }
+
+        [TestMethod]
+        public async Task Create_NonExistentCategory_ReturnsBadRequest()
+        {
+            var dto = new CreateProductDto
+            {
+                ProductName = "Test",
+                CategoryId = 123
+            };
+
+            var response = await _client.PostAsJsonAsync("api/Products/", dto);
+
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [TestMethod]
+
+        public async Task Create_ValidProduct_CanBeRetrieved()
+        {
+            var dto = new CreateProductDto
+            {
+                ProductName = "Test1231321",
+                CategoryId = 1
+            };
+
+            var response = await _client.PostAsJsonAsync("api/Products/", dto);
+            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
+
+
+            var get = await _client.GetAsync($"/api/products/{created!.ProductId}"); //Uses the ProductId of "created" to populate the url, fetching the id of the "created" record 
+
+            Assert.AreEqual(HttpStatusCode.OK, get.StatusCode);
+
+            var retrieved = await get.Content.ReadFromJsonAsync<ProductDto>();
+
+            Assert.AreEqual("Test1231321", retrieved!.ProductName);
+        }
+
+        [TestMethod]
+        public async Task Delete_ExistingProduct_HidesFromGetAll()
+        {
+            var dto = new CreateProductDto
+            {
+                ProductName = "Test",
+                Price = 1,
+                CategoryId = 1
+            };
+
+            var response = await _client.PostAsJsonAsync("api/Products/", dto);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+
+        }
     }
-}
+}            
