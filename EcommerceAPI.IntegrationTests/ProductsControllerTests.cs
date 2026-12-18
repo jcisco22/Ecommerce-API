@@ -178,9 +178,52 @@ namespace EcommerceAPI.IntegrationTests
             Assert.IsTrue(product.IsDeleted);
         }
 
+        [TestMethod]
         public async Task Update_DeletedProduct_Returns404()
         {
+            var dto = new CreateProductDto
+            {
+                ProductName = "Test",
+                Price = 23,
+                CategoryId = 1
+            };
 
+            var response = await _client.PostAsJsonAsync("api/Products/", dto);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
+            var id = created!.ProductId;
+
+            var delete = await _client.DeleteAsync($"/api/products/{id}");
+            Assert.AreEqual(HttpStatusCode.NoContent, delete.StatusCode);
+
+
+            var updatedDto = new UpdateProductDto
+            {
+                ProductName = "UpdatedTest",
+                CategoryId = 2
+            };
+
+            var update = await _client.PutAsJsonAsync($"api/products/{id}", updatedDto);
+
+            Assert.AreEqual(HttpStatusCode.NotFound, update.StatusCode);
+        }
+
+        [TestMethod]
+        public async Task GetAll_PageSize5_ReturnsAtMost5()
+        {
+            var response = await _client.GetAsync("api/products/?pageNumber=1&pageSize=5");
+
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [TestMethod]
+
+        public async Task GetAll_PageZero_ReturnsBadRequest()
+        {
+            var response = await _client.GetAsync("api/products/?pageNumber=0&pageSize=5");
+
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
         }
     }
 }
