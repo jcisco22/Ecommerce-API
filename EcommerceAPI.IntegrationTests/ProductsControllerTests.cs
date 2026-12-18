@@ -2,6 +2,7 @@
 using EcommerceAPI.DTO_s;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
 using System.Net.Http.Json;
@@ -104,7 +105,7 @@ namespace EcommerceAPI.IntegrationTests
 
             var response = await _client.PostAsJsonAsync("api/Products/", dto);
 
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);   
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
 
             var created = await response.Content.ReadFromJsonAsync<ProductDto>();
 
@@ -133,15 +134,53 @@ namespace EcommerceAPI.IntegrationTests
             var created = await response.Content.ReadFromJsonAsync<ProductDto>();
             var id = created!.ProductId;
 
-            var delete = await _client.DeleteAsync($"/api/products/{created!.ProductId}");
+            var delete = await _client.DeleteAsync($"/api/products/{id}");
             Assert.AreEqual(HttpStatusCode.NoContent, delete.StatusCode);
 
+            // check it no longer appears in GetAll
             var get = await _client.GetAsync("api/products/");
             Assert.AreEqual(HttpStatusCode.OK, get.StatusCode);
 
+            // deserialise whats returned from get variable into productDto shape, Assert checks if the deleted product is still in the list
             var products = await get.Content.ReadFromJsonAsync<List<ProductDto>>();
             Assert.IsFalse(products!.Any(p => p.ProductId == id));
 
         }
+
+        [TestMethod]
+
+        public async Task Delete_ExistingProduct_KeepsRowInDatabase()
+        {
+            var dto = new CreateProductDto
+            {
+                ProductName = "Test",
+                Price = 1,
+                CategoryId = 1
+            };
+
+            var response = await _client.PostAsJsonAsync("api/Products/", dto);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var created = await response.Content.ReadFromJsonAsync<ProductDto>();
+            var id = created!.ProductId;
+
+            var delete = await _client.DeleteAsync($"/api/products/{id}");
+            Assert.AreEqual(HttpStatusCode.NoContent, delete.StatusCode);
+
+            using var scope = _factory.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<EcommerceDbContext>();
+
+            var product = await db.Products
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(p => p.ProductId == id);
+
+            Assert.IsNotNull(product);
+            Assert.IsTrue(product.IsDeleted);
+        }
+
+        public async Task Update_DeletedProduct_Returns404()
+        {
+
+        }
     }
-}            
+}
