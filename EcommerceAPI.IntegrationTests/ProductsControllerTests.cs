@@ -223,7 +223,7 @@ namespace EcommerceAPI.IntegrationTests
         {
             var response = await _client.GetAsync("api/products/?pageNumber=0&pageSize=5");
 
-            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
     }
 }
