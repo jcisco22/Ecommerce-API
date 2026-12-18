@@ -27,8 +27,6 @@ git clone https://github.com/jcisco22/Ecommerce-API.git
 
 cd "Ecommerce-API/EcommerceAPI"
 
-dotnet ef database update
-
 dotnet run --launch-profile https
 ```
 Swagger: https://localhost:7142/swagger
@@ -208,7 +206,6 @@ pageNumber is kept at a minimum of 1 using Math.Max, so a request for page 0 or 
 
 Pages are ordered by id so each page stays consistent.
 
-
 ## Limitations
 
 ### No Authentication
@@ -220,12 +217,17 @@ Endpoints were manually tested in Swagger and the Postman collection.
 ### Update Product
 PUT products returns one 404 for two different problems, a missing product or a missing category. Separating them would need the service to report which check failed.
 
-
 ## Testing
 
 Integration tests in `EcommerceAPI.IntegrationTests` start the real API in memory with `WebApplicationFactory` and send real HTTP requests to it.
 
 Run them with `dotnet test` from the solution folder.
+
+### How to run
+
+git clone https://github.com/jcisco22/Ecommerce-API.git
+cd "Ecommerce-API\EcommerceAPI.IntegrationTests"
+dotnet test
 
 ### What's covered
 
@@ -261,14 +263,12 @@ The GetAll_PageZero_ReturnsFirstPage test checks how the API handles an invalid 
 
 This ensures that invalid page numbers are handled safely without causing the request to fail.
 
-
 #### Bugs found by the tests
 - GetById returned no category name because `FindAsync` can't load related data. To solve this I switched to `FirstOrDefaultAsync` which allowed me to Include Category and populate the categoryName property. I then created an integration test, GetById_ExistingProduct_ReturnsCategoryName, to verify that the API returned the correct category name rather than null. In this case, the expected value was "Running Shoes". 
 
 - Updating a product with a missing category property crashed with a 500 error. To solve this I added a category check which ensures a category exists. If the category didn't exist the API now returns 404.
 - Updating a product with a category that doesn't exist (CategoryId 99) crashed with a 500, because SQLite rejected the save through its foreign key and nothing handled the error. I added a check that the category exists, and the API now returns 404
  
-
 #### Test database
 The integration tests needed an isolated database to avoid interfering with the application's normal database. They also needed a fresh database for each test so that data created by previous tests would not affect other tests.
 
