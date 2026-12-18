@@ -51,7 +51,7 @@ namespace EcommerceAPI.Services
 
             var categoryExists = await _context.Categories.AnyAsync(c => c.CategoryId == product.CategoryId);
             // check if the entered categoryId exists in categories table, otherwise return null
-            // if null, controller will return not found
+            // if null, controller will return not found    
 
             if (!categoryExists)
             {

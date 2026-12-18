@@ -219,3 +219,61 @@ Endpoints were manually tested in Swagger and the Postman collection.
 
 ### Update Product
 PUT products returns one 404 for two different problems, a missing product or a missing category. Separating them would need the service to report which check failed.
+
+
+## Testing
+
+Integration tests in `EcommerceAPI.IntegrationTests` start the real API in memory with `WebApplicationFactory` and send real HTTP requests to it.
+
+Run them with `dotnet test` from the solution folder.
+
+### What's covered
+
+- Getting products by Id, including a missing Id and a non numeric one
+- Creating products, including a missing category and invalid data
+- Updating, including a deleted product and a missing category
+- Soft delete, checked both through the API and directly in the database
+- Pagination, including out of range values
+
+### Decisions
+
+#### Seeded data
+Each test database is built with EnsureCreated(), which inserts the seed data (6 products, 3 categories). So a newly created product gets Id 7, not 1. Fetching Id 1 returned a seeded product, which let the test pass even if creating had failed. Tests now read the Id from the POST response, so they always check the product they actually created.
+
+Seeding data also allowed me to create products easily without needing to create a category first.
+
+#### Soft deletes
+Soft deletion required two tests to verify different behaviours:
+
+- Ensuring a deleted product no longer appears when retrieving all products through the API.
+- Ensuring a deleted product still exists as a row in the database.
+
+The Delete_ExistingProduct_HidesFromGetAll  creates a product, deletes it then attempts to retrieve all products through the API. The deleted product should no longer appear in the response, proving that soft deleted products are excluded from normal API queries.
+
+The Delete_ExistingProduct_KeepsRowInDatabase test also creates and deletes a product, but instead of querying the API, it accesses the DbContext directly to check whether the product still exists in the database. This proves that deletion does not permanently remove the record.
+
+Keeping deleted products in the database is important because existing sales records need to retain references to the products sold in order to preserve transaction history.
+
+#### Paging
+The GetAll_PageSize5_ReturnsAtMost5 test verifies that when retrieving products through the API with a page size of 5, no more than 5 records are returned.
+
+The GetAll_PageZero_ReturnsFirstPage test checks how the API handles an invalid page number. Pagination requires a minimum page number of 1. However, rather than returning a Bad Request response, the API was intentionally designed to default to page 1 when a user enters a page number below the minimum.
+
+This ensures that invalid page numbers are handled safely without causing the request to fail.
+
+
+#### Bugs found by the tests
+- GetById returned no category name because `FindAsync` can't load related data. To solve this I switched to `FirstOrDefaultAsync` which allowed me to Include Category and populate the categoryName property. I then created an integration test, GetById_ExistingProduct_ReturnsCategoryName, to verify that the API returned the correct category name rather than null. In this case, the expected value was "Running Shoes". 
+
+- Updating a product with a missing category property crashed with a 500 error. To solve this I added a category check which ensures a category exists. If the category didn't exist the API now returns 404.
+- Updating a product with a category that doesn't exist (CategoryId 99) crashed with a 500, because SQLite rejected the save through its foreign key and nothing handled the error. I added a check that the category exists, and the API now returns 404
+ 
+
+#### Test database
+The integration tests needed an isolated database to avoid interfering with the application's normal database. They also needed a fresh database for each test so that data created by previous tests would not affect other tests.
+
+To achieve this, I created a TestWebApplicationFactory which starts the real API application, removes the existing database registration and replaces it with an SQLite in memory database.
+
+Each test creates a new instance of the TestWebApplicationFactory, giving it a fresh database with seeded data. This ensures that tests remain independent of one another.
+
+I used SQLite instead of EF Core's InMemory provider because it follows the same rules as the real database. For example, updating a product to a category that doesn't exist: SQLite refused the save (and the API crashed with a 500), while In Memory database would have accepted it. Testing against SQLite showed me what the real app actually does.

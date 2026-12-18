@@ -219,7 +219,7 @@ namespace EcommerceAPI.IntegrationTests
 
         [TestMethod]
 
-        public async Task GetAll_PageZero_ReturnsBadRequest()
+        public async Task GetAll_PageZero_DefaultsToPageOne()
         {
             var response = await _client.GetAsync("api/products/?pageNumber=0&pageSize=5");
 
