@@ -1,5 +1,6 @@
 using EcommerceAPI.Data;
 using EcommerceAPI.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +13,7 @@ builder.Services.AddDbContext<EcommerceDbContext>(options => options.UseSqlite(b
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ISaleService, SaleService>();
-
+builder.Services.AddIdentityCore<IdentityUser>().AddEntityFrameworkStores<EcommerceDbContext>();
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

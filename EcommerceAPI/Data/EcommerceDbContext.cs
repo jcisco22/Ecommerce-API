@@ -1,9 +1,11 @@
 ﻿using EcommerceAPI.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcommerceAPI.Data
 {
-    public class EcommerceDbContext : DbContext
+    public class EcommerceDbContext : IdentityDbContext<IdentityUser>
     {
         public EcommerceDbContext(DbContextOptions<EcommerceDbContext> options) : base(options)   { }
         public DbSet<Product> Products { get; set; }
@@ -12,6 +14,7 @@ namespace EcommerceAPI.Data
         public DbSet<SaleProduct> SaleProducts { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Category>().HasData(
                 new Category { CategoryId = 1, Name = "Running Shoes" },
                 new Category { CategoryId = 2, Name = "Sandals" },
