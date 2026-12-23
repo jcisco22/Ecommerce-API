@@ -17,6 +17,7 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         _connection.Open();
+        builder.UseSetting("Jwt:Key", "Rvl5QeeCCwjZDmv61EqmszT16gIwYmGe"); //different key
 
         builder.ConfigureTestServices(services =>
         {

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 
@@ -15,9 +16,11 @@ namespace EcommerceAPI.IntegrationTests
     {
         private TestWebApplicationFactory _factory = null!;
         private HttpClient _client = null!;
+        private record TokenResponse(string Token);
+
 
         [TestInitialize]
-        public void Setup()
+        public async Task Setup()
         {
             _factory = new TestWebApplicationFactory();
             _client = _factory.CreateClient();   // starts the API
@@ -26,7 +29,23 @@ namespace EcommerceAPI.IntegrationTests
             using var scope = _factory.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<EcommerceDbContext>();
             db.Database.EnsureCreated();
+
+            var token = await GetTokenAsync();
+            _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+
         }
+        private async Task<string> GetTokenAsync()
+        {
+            var credentials = new { email = "test@example.com", password = "Test123!" };
+
+            await _client.PostAsJsonAsync("/api/auth/register", credentials);
+            var response = await _client.PostAsJsonAsync("/api/auth/login", credentials);
+
+            var body = await response.Content.ReadFromJsonAsync<TokenResponse>();
+            return body!.Token;
+        }
+
 
         [TestCleanup]
         public void Cleanup()
@@ -34,6 +53,7 @@ namespace EcommerceAPI.IntegrationTests
             _client.Dispose();
             _factory.Dispose();   // shuts API down, destroys the database
         }
+
 
         [TestMethod]
         public async Task GetById_ExistingProduct_ReturnsCategoryName()
@@ -224,6 +244,17 @@ namespace EcommerceAPI.IntegrationTests
             var response = await _client.GetAsync("api/products/?pageNumber=0&pageSize=5");
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [TestMethod]
+        public async Task Create_NoToken_ReturnsUnauthorized()
+        {
+            var anonymous = _factory.CreateClient();   // no token
+
+            var dto = new CreateProductDto { ProductName = "Test", Price = 10, CategoryId = 1 };
+            var response = await anonymous.PostAsJsonAsync("/api/products", dto);
+
+            Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
         }
     }
 }
