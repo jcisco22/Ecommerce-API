@@ -1,6 +1,7 @@
 ﻿using EcommerceAPI.DTO_s;
 using EcommerceAPI.Models;
 using EcommerceAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
@@ -58,7 +59,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpPost]
-
+        [Authorize]
         public async Task<ActionResult<ProductDto>> Create(CreateProductDto dtoProduct)
         {
             var product = new Product
@@ -89,6 +90,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<ActionResult<ProductDto>> UpdateProduct(int id, UpdateProductDto dto)
         {
             var updated = await _productService.UpdateAsync(id, dto);
@@ -110,7 +112,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpDelete("{id}")]
-
+        [Authorize]
         public async Task<IActionResult>Delete(int id)
         {
             var success = await _productService.DeleteAsync(id);
