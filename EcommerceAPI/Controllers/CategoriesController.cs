@@ -1,6 +1,7 @@
 ﻿using EcommerceAPI.DTO_s;
 using EcommerceAPI.Models;
 using EcommerceAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
@@ -55,6 +56,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<ActionResult<CategoryDto>> CreateCategory(CreateCategoryDto dtocategory)
         {
             var category = new Category
@@ -75,6 +77,7 @@ namespace EcommerceAPI.Controllers
 
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<ActionResult<CategoryDto>> UpdateCategory(int id, UpdateCategoryDto dto)
         {
             var updated = await _categoryService.UpdateAsync(id, dto);

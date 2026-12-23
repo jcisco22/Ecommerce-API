@@ -1,5 +1,6 @@
 ﻿using EcommerceAPI.DTO_s;
 using EcommerceAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
@@ -15,6 +16,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<SaleDto>>> GetAllAsync(int pageNumber = 1, int pageSize = 10 )
         {
             pageNumber = Math.Max(pageNumber, 1);
@@ -38,6 +40,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<ActionResult<SaleDto>> GetByIdAsync(int id)
         {
             var sale = await _service.GetByIdAsync(id);
@@ -65,7 +68,7 @@ namespace EcommerceAPI.Controllers
 
 
         [HttpPost]
-
+        [Authorize]
         public async Task<ActionResult<SaleDto>> CreateSale(CreateSaleDto dto)
         {
             var sale = await _service.CreateAsync(dto);
