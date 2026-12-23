@@ -39,8 +39,8 @@ namespace EcommerceAPI.IntegrationTests
         {
             var credentials = new { email = "test@example.com", password = "Test123!" };
 
-            await _client.PostAsJsonAsync("/api/auth/register", credentials);
-            var response = await _client.PostAsJsonAsync("/api/auth/login", credentials);
+            await _client.PostAsJsonAsync("/api/authentication/register", credentials);
+            var response = await _client.PostAsJsonAsync("/api/authentication/login", credentials);
 
             var body = await response.Content.ReadFromJsonAsync<TokenResponse>();
             return body!.Token;
@@ -136,6 +136,7 @@ namespace EcommerceAPI.IntegrationTests
             var retrieved = await get.Content.ReadFromJsonAsync<ProductDto>();
 
             Assert.AreEqual("Test1231321", retrieved!.ProductName);
+
         }
 
         [TestMethod]
@@ -255,6 +256,46 @@ namespace EcommerceAPI.IntegrationTests
             var response = await anonymous.PostAsJsonAsync("/api/products", dto);
 
             Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [TestMethod]
+
+        public async Task GetAllProducts_NoToken_ReturnsOk()
+        {
+            var response = await _client.GetAsync("api/products/?pageNumber=1&pageSize=5");
+
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [TestMethod]
+        public async Task GetAllSales_NoToken_ReturnsUnauthorized()
+        {
+            var anonymous = _factory.CreateClient();
+
+            var response = await anonymous.GetAsync("api/sales/?pageNumber=1&pageSize=10");
+
+            Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+
+        }
+
+        [TestMethod]
+
+        public async Task Create_InvalidToken_ReturnsUnauthorized()
+        {
+            var anonymous = _factory.CreateClient();
+            var dto = new CreateProductDto
+            {
+                ProductName = "asd",
+                Price = 110,
+                CategoryId = 1
+            };
+
+            var response = await anonymous.PostAsJsonAsync("api/Products/", dto);
+            anonymous.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "InvalidToken");
+
+            Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+
+
         }
     }
 }
