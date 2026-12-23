@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ProductsController : ControllerBase
@@ -18,6 +19,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync(int pageNumber = 1, int pageSize = 10)
         {
             pageNumber = Math.Max(pageNumber, 1);
@@ -38,7 +40,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet("{id}")]
-
+        [AllowAnonymous]
         public async Task<ActionResult<ProductDto>> GetByIdAsync(int id)
         {
             var product = await _productService.GetByIdAsync(id);
@@ -59,7 +61,6 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpPost]
-        [Authorize]
         public async Task<ActionResult<ProductDto>> Create(CreateProductDto dtoProduct)
         {
             var product = new Product
@@ -90,7 +91,6 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize]
         public async Task<ActionResult<ProductDto>> UpdateProduct(int id, UpdateProductDto dto)
         {
             var updated = await _productService.UpdateAsync(id, dto);

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceAPI.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class CategoriesController : ControllerBase
@@ -17,6 +18,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<CategoryDto>>> GetAllCategories()
         {
             var categories = await _categoryService.GetAllAsync();
@@ -36,7 +38,7 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpGet("{id}")]
-
+        [AllowAnonymous]
         public async Task<ActionResult<CategoryDto>> GetById(int id)
         {
             var category = await _categoryService.GetByIdAsync(id);
@@ -56,7 +58,6 @@ namespace EcommerceAPI.Controllers
         }
 
         [HttpPost]
-        [Authorize]
         public async Task<ActionResult<CategoryDto>> CreateCategory(CreateCategoryDto dtocategory)
         {
             var category = new Category
@@ -77,7 +78,6 @@ namespace EcommerceAPI.Controllers
 
 
         [HttpPut("{id}")]
-        [Authorize]
         public async Task<ActionResult<CategoryDto>> UpdateCategory(int id, UpdateCategoryDto dto)
         {
             var updated = await _categoryService.UpdateAsync(id, dto);
